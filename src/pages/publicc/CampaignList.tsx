@@ -122,9 +122,10 @@ const CampaignList: React.FC = () => {
 
   // Helper function to calculate days left
   const getDaysLeft = (endDate: string) => {
+    if (!endDate) return 0;
     const end = new Date(endDate);
-    const now = new Date();
-    const diffTime = end.getTime() - now.getTime();
+    if (Number.isNaN(end.getTime())) return 0;
+    const diffTime = end.getTime() - Date.now();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
     return Math.max(0, diffDays);
   };

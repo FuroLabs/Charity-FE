@@ -386,7 +386,7 @@ const DonorDashboard: React.FC = () => {
                             <div className="flex justify-between items-center">
                               <span className="text-sm text-muted-foreground">{formatCurrency(campaign.amountRaised ?? campaign.raised ?? campaign.currentAmount ?? 0)} raised</span>
                               <span className="text-sm text-muted-foreground">
-                                {campaign.endDate ? Math.max(0, Math.ceil((new Date(campaign.endDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24))) : 'N/A'} days left
+                                {campaign.endDate ? (() => { const _d = new Date(campaign.endDate); return Number.isNaN(_d.getTime()) ? 0 : Math.max(0, Math.ceil((_d.getTime() - Date.now()) / (1000 * 60 * 60 * 24))); })() : 'N/A'} days left
                               </span>
                             </div>
                             <Progress value={campaign.goal ? ((campaign.amountRaised ?? campaign.raised ?? campaign.currentAmount ?? 0) / (campaign.goal || campaign.targetAmount || 1)) * 100 : 0} className="h-2" />

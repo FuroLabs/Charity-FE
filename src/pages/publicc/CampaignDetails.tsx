@@ -30,7 +30,7 @@ const CampaignDetails: React.FC = () => {
   const { user } = useAuth();
 
   const progressPercentage = campaign ? (campaign.raised / campaign.goal) * 100 : 0;
-  const daysLeft = campaign ? Math.max(0, Math.ceil((new Date(campaign.endDate).getTime() - Date.now()) / (1000*60*60*24))) : 0;
+  const daysLeft = campaign ? (() => { const _d = new Date(campaign.endDate); return Number.isNaN(_d.getTime()) ? 0 : Math.max(0, Math.ceil((_d.getTime() - Date.now()) / (1000 * 60 * 60 * 24))); })() : 0;
 
   useEffect(() => {
     const load = async () => {
@@ -171,7 +171,7 @@ const CampaignDetails: React.FC = () => {
                       </div>
                       <div className="flex items-center space-x-1">
                         <Clock className="h-4 w-4" />
-                        <span>{Math.max(0, Math.ceil((new Date(campaign.endDate).getTime() - Date.now()) / (1000*60*60*24)))} days left</span>
+                        <span>{(() => { const _d = new Date(campaign.endDate); return Number.isNaN(_d.getTime()) ? 0 : Math.max(0, Math.ceil((_d.getTime() - Date.now()) / (1000 * 60 * 60 * 24))); })()} days left</span>
                       </div>
                     </div>
                   </div>
