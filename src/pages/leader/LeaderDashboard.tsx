@@ -83,7 +83,7 @@ const LeaderDashboard: React.FC = () => {
             raised: c.raised || c.amountRaised || c.currentAmount || 0,
             goal: c.goal || c.target || c.targetAmount || 0,
             donors: c.donorsCount || (c.donations ? c.donations.length : (c.analytics && (c.analytics.donorCount || c.analytics.topDonation) ? c.analytics.donorCount : 0)),
-            daysLeft: c.endDate || c.endsAt ? Math.max(0, Math.ceil((new Date(c.endDate || c.endsAt).getTime() - Date.now()) / (1000 * 60 * 60 * 24))) : 0,
+            daysLeft: c.endDate || c.endsAt ? (() => { const _d = new Date(c.endDate || c.endsAt); return Number.isNaN(_d.getTime()) ? 0 : Math.max(0, Math.ceil((_d.getTime() - Date.now()) / (1000 * 60 * 60 * 24))); })() : 0,
             // Resolve image using shared helper so relative paths and objects are handled consistently
             image: resolveCampaignImageUrl(c),
             lastUpdate: c.updatedAt ? new Date(c.updatedAt).toLocaleDateString() : (c.createdAt ? new Date(c.createdAt).toLocaleDateString() : ''),

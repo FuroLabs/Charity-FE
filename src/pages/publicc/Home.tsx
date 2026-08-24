@@ -46,7 +46,7 @@ const Home: React.FC = () => {
           raised: c.amountRaised || c.raised || c.currentAmount || 0,
           goal: c.goal || c.target || c.targetAmount || 0,
           donors: c.donorsCount || (c.donations ? c.donations.length : 0),
-          daysLeft: c.endDate ? Math.max(0, Math.ceil((new Date(c.endDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24))) : 0,
+          daysLeft: c.endDate ? (() => { const _d = new Date(c.endDate); return Number.isNaN(_d.getTime()) ? 0 : Math.max(0, Math.ceil((_d.getTime() - Date.now()) / (1000 * 60 * 60 * 24))); })() : 0,
           category: c.category || (c.tags && c.tags[0]) || 'General'
         }));
         setFeaturedCampaigns(normalized);
